@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: hsrp-smart-parking-demo
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn demo_app:app
+    healthCheckPath: /api/dashboard-data
+    autoDeploy: true
