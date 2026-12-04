@@ -42,8 +42,17 @@ For the dashboard/server code, create a Python environment and install the depen
 - `templates/` and `static/` — dashboard interface assets.
 - `START_DASHBOARD.bat` — Windows dashboard launcher.
 
-## Live Demo
-No public web demo is configured. Demonstration requires the project software and, for the complete workflow, compatible hardware.
+## Public Web Demo (Simulated)
+
+You can deploy a browser-based, read-only demonstration without a Raspberry Pi, camera, or sensors. The demo uses clearly labeled sample vehicle records and simulated parking-slot readings.
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/shreyaa-hash/hsrp-smart-campus-parking)
+
+After deployment, Render will provide a public `.onrender.com` URL. Add that URL here once the service is live.
+
+**Demo entry point:** `demo_app.py`  
+**Deployment configuration:** `render.yaml`  
+**Important:** This public demo is for demonstration purposes only. It does not connect to real campus records, cameras, Raspberry Pi hardware, or physical gate controls.
 
 ---
 Developed by **Shreya Gupta** · [GitHub](https://github.com/shreyaa-hash)
