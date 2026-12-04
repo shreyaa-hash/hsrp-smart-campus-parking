@@ -2,6 +2,12 @@
 
 An Edge-AI and IoT smart parking prototype designed to identify vehicle number plates, check authorization, monitor parking occupancy, and support controlled campus entry.
 
+## Live Demo
+
+**[Open the Smart Campus Parking Demo](https://hsrp-smart-parking-demo.onrender.com/)**
+
+> The public website runs in demo mode with simulated sample vehicles, parking-slot readings, and events. It is not connected to a real campus, camera, Raspberry Pi, sensors, database, or physical gate.
+
 ## How It Works
 1. A webcam captures a vehicle image.
 2. A YOLO-based detector locates the registration plate.
@@ -48,10 +54,9 @@ You can deploy a browser-based, read-only demonstration without a Raspberry Pi, 
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/shreyaa-hash/hsrp-smart-campus-parking)
 
-After deployment, Render will provide a public `.onrender.com` URL. Add that URL here once the service is live.
-
+**Live URL:** https://hsrp-smart-parking-demo.onrender.com/  
 **Demo entry point:** `demo_app.py`  
-**Deployment configuration:** `render.yaml`  
+**Deployment configuration:** `render.yaml`
 
 To run the demo locally:
 
