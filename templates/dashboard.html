@@ -3,7 +3,7 @@
 <title>HSRP Smart Parking | Operations</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
 <body>
 <header class="topbar"><div class="brand"><div class="brand-icon">P</div><div><div class="brand-title">PARKGUARD</div><div class="brand-sub">CAMPUS ACCESS CONTROL</div></div></div>
-<nav><a class="active" href="{{ url_for('dashboard') }}">Dashboard</a>{% if not demo_mode %}<a href="{{ url_for('register_vehicle_page') }}">Register vehicle</a>{% endif %}<a href="/api/parking-events.csv">Download all logs</a></nav>
+<nav><a class="active" href="{{ url_for('dashboard') }}">Dashboard</a>{% if not demo_mode %}<a href="{{ url_for('register_vehicle_page') }}">Register vehicle</a>{% endif %}<a href="/api/parking-events.csv">Download demo logs</a></nav>
 <div class="system-pill"><span class="pulse"></span><span id="system-status">CONNECTING</span></div></header>
 <main class="page">
 {% if demo_mode %}<div class="flash success" style="margin-bottom:18px"><strong>PUBLIC DEMO MODE:</strong> All vehicles, events and sensor readings shown here are simulated sample data. No real campus, camera or hardware is connected.</div>{% endif %}
@@ -29,12 +29,12 @@
 <section class="panel activity-panel"><div class="panel-heading activity-heading"><div><p class="eyebrow">AUDIT TRAIL</p><h2>Vehicle & sensor event log</h2><p class="muted">Search events, filter by direction or date, and export records to CSV.</p></div><a class="button primary" id="download-filtered" href="/api/parking-events.csv">↓ Export CSV</a></div>
 <div class="filters"><label>Plate search<input id="filter-plate" placeholder="e.g. UP16AB1234"></label><label>Event type<select id="filter-direction"><option value="">All events</option><option value="entry">Entry</option><option value="exit">Exit</option><option value="slot">Slot status</option><option value="review">Vehicle review</option><option value="system">System</option></select></label><label>From<input type="date" id="filter-start"></label><label>To<input type="date" id="filter-end"></label><button class="button secondary" id="apply-filters">Apply filters</button><button class="button quiet" id="clear-filters">Clear</button></div>
 <div class="table-wrap"><table><thead><tr><th>TIME</th><th>PLATE / SLOT</th><th>OWNER</th><th>DIRECTION</th><th>RESULT</th><th>DETAILS</th></tr></thead><tbody id="events-body"><tr><td colspan="6" class="empty-row">Loading events…</td></tr></tbody></table></div><div class="table-footer"><span id="event-count">Showing latest events</span><span>Auto-refresh enabled</span></div></section>
-<section class="panel registrations-panel"><div class="panel-heading"><div><p class="eyebrow">VEHICLE DIRECTORY</p><h2>Registered vehicles</h2><p class="muted">Existing registrations from your SQLite database.</p></div>{% if not demo_mode %}<a class="button secondary" href="{{ url_for('register_vehicle_page') }}">+ Register vehicle</a>{% endif %}</div>
+<section class="panel registrations-panel"><div class="panel-heading"><div><p class="eyebrow">VEHICLE DIRECTORY</p><h2>Registered vehicles</h2><p class="muted">Sample vehicle records included for this public demo.</p></div>{% if not demo_mode %}<a class="button secondary" href="{{ url_for('register_vehicle_page') }}">+ Register vehicle</a>{% endif %}</div>
 <div class="table-wrap"><table><thead><tr><th>PLATE</th><th>OWNER</th><th>DEPARTMENT</th><th>TYPE</th><th>STATUS</th><th>REGISTERED</th>{% if not demo_mode %}<th>UPDATE STATUS</th>{% endif %}</tr></thead><tbody>
 {% for v in vehicles %}<tr><td><strong>{{ v.plate }}</strong></td><td>{{ v.owner_name }}</td><td>{{ v.department or '—' }}</td><td>{{ v.vehicle_type or '—' }}</td><td><span class="tag {{ v.status }}">{{ v.status }}</span></td><td>{{ v.created_at or '—' }}</td>{% if not demo_mode %}<td><form class="inline-actions" method="post" action="{{ url_for('review_vehicle',plate=v.plate) }}"><button name="action" value="approved" class="mini approve">Approve</button><button name="action" value="rejected" class="mini reject">Reject</button><button name="action" value="pending" class="mini">Pending</button></form></td>{% endif %}</tr>
 {% else %}<tr><td colspan="7" class="empty-row">No vehicles registered.</td></tr>{% endfor %}
 </tbody></table></div></section>
-<footer>HSRP Smart Parking · Local prototype · Sensor readings and vehicle events are timestamped by the server.</footer>
+<footer>HSRP Smart Parking · Public demo · Simulated sample data.</footer>
 </main>
 <script>
 const $ = id => document.getElementById(id);
