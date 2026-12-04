@@ -4,6 +4,6 @@ services:
     runtime: python
     plan: free
     buildCommand: pip install -r requirements.txt
-    startCommand: gunicorn demo_app:app
+    startCommand: gunicorn demo_app:app --bind 0.0.0.0:$PORT
     healthCheckPath: /api/dashboard-data
     autoDeploy: true
