@@ -3,7 +3,8 @@ services:
     name: hsrp-smart-parking-demo
     runtime: python
     plan: free
+    region: singapore
     buildCommand: pip install -r requirements.txt
     startCommand: gunicorn demo_app:app --bind 0.0.0.0:$PORT
     healthCheckPath: /api/dashboard-data
-    autoDeploy: true
+    autoDeployTrigger: commit
