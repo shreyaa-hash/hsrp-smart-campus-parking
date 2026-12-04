@@ -52,6 +52,16 @@ After deployment, Render will provide a public `.onrender.com` URL. Add that URL
 
 **Demo entry point:** `demo_app.py`  
 **Deployment configuration:** `render.yaml`  
+
+To run the demo locally:
+
+```bash
+pip install -r requirements.txt
+python demo_app.py
+```
+
+Then open `http://127.0.0.1:10000` in your browser.
+
 **Important:** This public demo is for demonstration purposes only. It does not connect to real campus records, cameras, Raspberry Pi hardware, or physical gate controls.
 
 ---
